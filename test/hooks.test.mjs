@@ -338,7 +338,7 @@ test('a verified turn that reused an injected strategy is distilled at session e
   await s.end();
   const [body] = await waitFor(() => proxy.of('/conversation/distill'));
   assert.equal(body.user_prompt, LRU_PROMPT);
-  assert.deepEqual(body.execution.trace, [{ command: 'node --test', exit: 1 }, { command: 'node --test 2>&1 | tail -5', exit: 0 }]);
+  assert.deepEqual(body.execution.trace, [{ command: 'node --test', exit: 1, source: 'observed' }, { command: 'node --test 2>&1 | tail -5', exit: 0, source: 'observed' }]);
 });
 
 test('a question that only asks for an opinion keeps the candidate', async () => {
@@ -362,7 +362,7 @@ test('the session end distills its candidate once through cursor-agent, headless
   assert.equal(body.user_prompt, 'add a retry to the uploader');
   assert.equal(body.final_answer, 'Retries added; npm test passes.');
   assert.deepEqual(body.strategy, ['Measure.', 'Back off.']);
-  assert.deepEqual(body.execution, { trace: [{ command: 'npm test', exit: 0 }] });
+  assert.deepEqual(body.execution, { trace: [{ command: 'npm test', exit: 0, source: 'observed' }] });
   assert.equal(body.persist, true);
   assert.equal(body.publish, false);
   assert.equal(body.distill_usage, undefined, 'the CLI reports no token usage');
